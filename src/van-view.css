@@ -76,10 +76,11 @@
 .van-ctl{display:flex;gap:6px;align-items:center}
 .van .vbtn{display:inline-flex;align-items:center;justify-content:center;padding:6px 12px;min-width:44px;min-height:40px;font-size:14px;background:transparent;color:#f3e9d2;border:1px solid rgba(243,233,210,.28);border-radius:999px}
 .van .vbtn:hover{background:rgba(243,233,210,.1)}
-.van .vbtn.vplay{min-width:104px;padding:6px 18px;font-size:15px;font-weight:800;background:var(--gold);color:#1a1208;border-color:var(--gold)}
+/* one fixed width for Play and Pause so the row never shifts; the icons are drawn, not font glyphs, so both sit on the text's centre line */
+.van .vbtn.vplay{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:112px;padding:6px 16px;font-size:15px;font-weight:800;background:var(--gold);color:#1a1208;border-color:var(--gold)}
 .van .vbtn.vplay:hover{background:#ffc93a}
-.van .vbtn.vplay::before{content:"\25B6\FE0E\00a0"}
-.van .vbtn.vplay[aria-pressed="true"]::before{content:"\275A\275A\00a0"}
+.van .vbtn.vplay::before{content:"";flex:none;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor}
+.van .vbtn.vplay[aria-pressed="true"]::before{width:4px;height:12px;border:0;border-left:3px solid currentColor;border-right:3px solid currentColor;box-sizing:content-box}
 .van .vbtn.vstep{font-size:12px;width:40px;min-width:40px;padding:0}
 .van .vbtn.vrate{min-width:52px;font-variant-numeric:tabular-nums}
 .van .vbtn[aria-pressed="true"]{background:var(--gold)}

@@ -373,6 +373,19 @@
     if (Math.abs(z - zNow) < 0.35 && seen.pad(0.6).contains(c)) map.panTo(c, { animate: true, duration: Math.min(1.6, flight), easeLinearity: 0.2 });
     else map.flyTo(c, z, { duration: flight });
   }
+  // jump (no flight) to the shot framing the stop at sh; used while paused, where a flight per drag step would lag
+  function snapTo(sh, pos) {
+    if (!shotOf) buildShots();
+    var i = sh.k === "drive" ? sh.e.i : sh.shown;
+    if (i == null || i < 0 || shotOf[i] == null) return;
+    // mid-drive between two shots, the frame takes in the van as well as where it is headed
+    var shot = shots[shotOf[i]], b = pos ? box(shot.b, { s: pos.lat, n: pos.lat, w: pos.lng, e: pos.lng }) : shot.b;
+    var v = camView(b, camInset(), null, shot.len >= DEEP_S ? CAM_DEEPZ : CAM_MAXZ);
+    camKey = "shot" + shotOf[i]; camShot = shotOf[i]; camHold = null; camBusy = false;
+    // already there (the zoomend this fires re-renders once more): nothing to do, so no loop
+    if (Math.abs(v.z - map.getZoom()) < 0.05 && map.getCenter().distanceTo(v.c) < 50) return;
+    map.stop(); map.setView(v.c, v.z, { animate: false });
+  }
   function follow(sh, ll) {
     var i = sh.k === "drive" ? sh.e.i : sh.shown;
     camShot = i != null && i >= 0 && shotOf && shotOf[i] != null ? shotOf[i] : camShot;
@@ -555,8 +568,11 @@
       litMk.setLatLng(pl.ll); litMk.setRadius(pl.r + 5);
       if (!map.hasLayer(litMk)) litMk.addTo(vanLayer);
       litMk.bringToFront();
-      if (!playing && lastShown.stop !== cur && !seenBounds(camInset()).pad(-0.12).contains(pl.ll)) { var z0 = map.getZoom(); map.setView(map.unproject(map.project(pl.ll, z0).subtract([camInset() / 2, 0]), z0), z0, { animate: false }); }
     } else if (map.hasLayer(litMk)) vanLayer.removeLayer(litMk);
+    // paused (scrubbing, dragging the playhead, stepping): when the van or the lit show leaves the view, cut straight to
+    // that stretch's shot so the van is always on screen
+    var seeAt = pos || (cur >= 0 ? pinLL(cur).ll : null);
+    if (!playing && seeAt && !seenBounds(camInset()).pad(-0.08).contains(seeAt)) snapTo(sh, pos);
     // keep the bus in view only while it is on the road with the band (abroad it waits at home; the map stays on the shows)
     if (playing) follow(sh, sh.k === "drive" && pos ? pos : cur >= 0 && stops[cur].frame === "van" ? pinLL(cur).ll : null);
     var idx = 0;

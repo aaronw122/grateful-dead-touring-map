@@ -787,7 +787,7 @@ a{text-decoration-color:var(--poppy)}
 @media (pointer: coarse){ #map.leaflet-container{touch-action:pan-y} }
 .map-gesture-hint{position:absolute;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(20,13,8,.55);color:#fff;font-size:18px;font-weight:600;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s ease}
 .map-gesture-hint.on{opacity:1}
-#map-section>.wrap{max-width:1400px}
+#map-section>.wrap{max-width:var(--max)}
 #map-section a{color:var(--on-night)}
 #map-section a:hover{color:var(--teal)}
 #map-section .leaflet-container a,#map-section .reach a{color:var(--brown)}
@@ -796,7 +796,7 @@ a{text-decoration-color:var(--poppy)}
 #map-section .leaflet-container .leaflet-bar a:hover{background:#fff;color:var(--brown)}
 #map-section .leaflet-container .leaflet-bar a.leaflet-disabled{color:var(--g3)}
 .cockpit{padding:22px 0 0}
-.ck-in{max-width:1400px;margin:0 auto;padding:0 24px}
+.ck-in{max-width:var(--max);margin:0 auto;padding:0 24px}
 .ck-top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
 .ck-title{min-width:0}
 .cockpit h2{font-size:clamp(24px,2.4vw,32px);line-height:1.05;margin:0 0 6px;letter-spacing:.01em}
@@ -806,7 +806,7 @@ a{text-decoration-color:var(--poppy)}
 /* Erika's intro: straight on the same paper as the map, so the page opens as one piece */
 #top{color:var(--on-night);border-top:0;padding:30px 0 6px}
 #top::before{display:none}
-#top .wrap{max-width:1400px;display:block}
+#top .wrap{max-width:var(--max);display:block}
 /* the intro stacks: its title, Erika's byline under it, then the lede as its own full paragraph below her name */
 /* type scale: the page title (h1) leads at 1.25x the section titles (h2: The map, the case study), which lead the
    subsections (Before and after, the passes) */
@@ -1018,7 +1018,8 @@ a{text-decoration-color:var(--poppy)}
 /* the case study: a single clean edge from the night surface to paper */
 /* the case study and footer share the map's 1400 px column and run on from it with no rule between */
 .case{border-top:0}
-.case .wrap,footer .wrap{max-width:1400px}
+/* Every section shares the banner/nav column (--max). */
+.case .wrap,footer .wrap{max-width:var(--max)}
 #case-study{border-top:0}
 #case-study::before{display:none}
 
@@ -1088,7 +1089,7 @@ a{text-decoration-color:var(--poppy)}
 .lg-tog{display:none}
 
 /* crew as backstage passes: Bill Graham's pass is marked Promoter */
-.passes{margin:30px 0 26px}
+.passes{margin:30px auto 26px}
 #map-section .passes .eyebrow{display:inline-block;margin:0 0 8px}
 .passes h3{margin:0 0 4px;font-family:var(--poster);font-weight:400;font-size:24px;line-height:1.2;text-shadow:2px 2px 0 var(--gold)}
 .passes-lede{margin:0 0 14px;font-size:15px;color:var(--g5)}
